@@ -1,6 +1,8 @@
 package org.example.model;
+import org.example.interfaces.Seguimiento;
+
 import  java.math.BigDecimal;
-public class Perro extends Mascota {
+public class Perro extends Mascota implements Seguimiento  {
     private BigDecimal pesoKg;
     public Perro(long id, String codigo, String nombre) {
         super(id, codigo, nombre);
@@ -20,4 +22,13 @@ public class Perro extends Mascota {
     }
 
 
+    @Override
+    public int obtenerDiasSeguimiento() {
+        return 7;
+    }
+
+    @Override
+    public String mostrarResultado() {
+        return "Dias";
+    }
 }
