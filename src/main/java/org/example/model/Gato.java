@@ -7,25 +7,29 @@ public class Gato extends Mascota implements Seguimiento {
 
     public Gato(long id, String codigo, String nombre, BigDecimal pesoKg) {
         super(id, codigo, nombre);
-        this.pesoKg = pesoKg;
+        setPesoKg(pesoKg);
     }
     public BigDecimal getPesoKg() {
         return pesoKg;
     }
-    public void setPesoKg(BigDecimal pesoKg) {
+    public void setPesoKg(BigDecimal pesoKg){
+        if (pesoKg == null || pesoKg.compareTo(BigDecimal.ZERO) <= 0) {
+            throw new IllegalArgumentException("El peso debe ser positivo");
+        }
         this.pesoKg = pesoKg;
     }
 
     @Override
     public String toString() {
         return "Gato" +
-                "pesoKg=" + pesoKg +
-                '}';
+                " | codigo: " + getCodigo() +
+                " | nombre: " + getNombre() +
+                " | Peso: "  + getPesoKg() + "kg";
     }
 
     @Override
     public String getTipo() {
-        return "dias ";
+        return   "Gato";
     }
 
     @Override
@@ -35,6 +39,6 @@ public class Gato extends Mascota implements Seguimiento {
 
     @Override
     public String mostrarResultado() {
-        return "";
+        return obtenerDiasSeguimiento() + " dias";
     }
 }

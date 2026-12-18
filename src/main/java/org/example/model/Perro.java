@@ -4,21 +4,38 @@ import org.example.interfaces.Seguimiento;
 import  java.math.BigDecimal;
 public class Perro extends Mascota implements Seguimiento  {
     private BigDecimal pesoKg;
-    public Perro(long id, String codigo, String nombre) {
+
+    //contructor
+    public Perro(long id, String codigo, String nombre, BigDecimal pesoKg) {
         super(id, codigo, nombre);
-        this.pesoKg = pesoKg;
+        setPesoKg(pesoKg);
     }
+    //getter
     public BigDecimal getPesoKg() {
         return pesoKg;
     }
+    //Seter
 
     public void setPesoKg(BigDecimal pesoKg) {
-        this.pesoKg = pesoKg;
+       if (pesoKg == null || pesoKg.compareTo(BigDecimal.ZERO) <= 0){
+           throw new IllegalArgumentException("El peso debe ser positivo");
+       }
+       this.pesoKg = pesoKg;
+    }
+
+    @Override
+    public String toString() {
+        return "Perro" +
+                "| codigo: " + getCodigo() +
+                "| nombre: " + getNombre()+
+                "| peso: " + getPesoKg();
     }
 
     @Override
     public String getTipo() {
         return "Perro";
+
+
     }
 
 
@@ -29,6 +46,6 @@ public class Perro extends Mascota implements Seguimiento  {
 
     @Override
     public String mostrarResultado() {
-        return "Dias";
+        return obtenerDiasSeguimiento() + " dias";
     }
 }
