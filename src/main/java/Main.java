@@ -36,7 +36,7 @@ public class Main {
         Mascota resultado = buscarPorCodigo(mascotas, "G001", "Gato");
 
         if (resultado != null) {
-            System.out.println("Resultado de busqueda: " + resultado);
+            System.out.println("Resultado de búsqueda: " + resultado);
         } else {
             System.out.println("Mascota no encontrada");
         }

@@ -28,7 +28,7 @@ public class Perro extends Mascota implements Seguimiento  {
         return "Perro" +
                 "| codigo: " + getCodigo() +
                 "| nombre: " + getNombre()+
-                "| peso: " + getPesoKg();
+                "| peso: " + getPesoKg() + "kg";
     }
 
     @Override

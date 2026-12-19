@@ -7,11 +7,17 @@ public abstract class Mascota {
     private String codigo;
     private String nombre;
 
-    public Mascota(long id, String codigo, String nombre) {
-        this.id = id;
-        this.codigo = codigo;
-        this.nombre = nombre;
-    }
+        public Mascota(long id, String codigo, String nombre) {
+            if (codigo == null || codigo.isBlank()) {
+                throw new IllegalArgumentException("El código es obligatorio");
+            }
+            if (nombre == null || nombre.isBlank()) {
+                throw new IllegalArgumentException("El nombre es obligatorio");
+            }
+            this.id = id;
+            this.codigo = codigo;
+            this.nombre = nombre;
+        }
 
     public long getId() {
         return id;
