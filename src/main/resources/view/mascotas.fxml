@@ -1,11 +1,52 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.control.Label?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="org.example.controller.MascotaController">
+    <padding>
+        <Insets top="10" right="10" bottom="10" left="10"/>
+    </padding>
+
+    <top>
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <padding>
+                <Insets bottom="10"/>
+            </padding>
+            <Label text="Buscar:"/>
+            <TextField fx:id="txtBuscar" promptText="Código, nombre o tipo" HBox.hgrow="ALWAYS"/>
+        </HBox>
+    </top>
+
     <center>
-        <Label text="Mascotas del refugio"/>
+        <TableView fx:id="tablaMascotas">
+            <columns>
+                <TableColumn fx:id="colCodigo" text="Código" prefWidth="90"/>
+                <TableColumn fx:id="colNombre" text="Nombre" prefWidth="150"/>
+                <TableColumn fx:id="colTipo" text="Tipo" prefWidth="80"/>
+                <TableColumn fx:id="colPeso" text="Peso" prefWidth="90"/>
+                <TableColumn fx:id="colSeguimiento" text="Seguimiento" prefWidth="110"/>
+            </columns>
+        </TableView>
     </center>
+
+    <right>
+        <VBox spacing="10" prefWidth="220">
+            <padding>
+                <Insets left="15"/>
+            </padding>
+            <Label text="Nueva mascota"/>
+            <ComboBox fx:id="cmbTipo" promptText="Tipo" maxWidth="Infinity"/>
+            <TextField fx:id="txtCodigo" promptText="Código"/>
+            <TextField fx:id="txtNombre" promptText="Nombre"/>
+            <TextField fx:id="txtPeso" promptText="Peso (kg)"/>
+            <HBox spacing="10">
+                <Button text="Guardar" onAction="#guardar"/>
+                <Button text="Limpiar" onAction="#limpiar"/>
+            </HBox>
+            <Label fx:id="lblMensaje" wrapText="true"/>
+        </VBox>
+    </right>
 </BorderPane>
